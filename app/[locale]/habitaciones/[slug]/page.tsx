@@ -47,8 +47,8 @@ export default async function RoomDetailPage({ params }: { params: Promise<{ slu
     const supabase = await createClient()
     const { data } = await supabase.from('rooms').select('*').eq('slug', slug).single()
     room = data ?? FALLBACK_ROOMS.find((r) => r.slug === slug) ?? null
-    const { data: allRooms } = await supabase.from('rooms').select('id,slug,name_es,name_en,capacity,price_per_night,amenities').eq('is_active', true)
-    rooms = allRooms && allRooms.length > 0 ? allRooms : FALLBACK_ROOMS
+    const { data: allRooms } = await supabase.from('rooms').select('*').eq('is_active', true)
+    rooms = allRooms && allRooms.length > 0 ? (allRooms as Room[]) : FALLBACK_ROOMS
   } catch {
     room = FALLBACK_ROOMS.find((r) => r.slug === slug) ?? null
   }
